@@ -38,14 +38,25 @@ public class day3year2026 {
                 int length = 1;
                 while (i + length < fileData.size() && j + length < fileData.get(i).length()) {
                     for (int k = 0; k < fileData.get(i).length(); k++) {
-                        System.out.println(i + "." + j + "." + k);
-                        if (i + length + k < fileData.size() && j + length - k > 0) {
+                        System.out.println(i + "." + j + "." + k + "." + length);
+                        if (i + length + k < fileData.size() && j - k > 0) {
+                            System.out.println("s");
                             String bottom = fileData.get(i + length).substring(j - k, j - k + 1);
+                            System.out.print(bottom);
                             String right = fileData.get(i + k).substring(j + length, j + 1 + length);
+                            System.out.print(right);
                             String bottomright = fileData.get(i + length + k).substring(j + length - k, j + 1 + length - k);
-                            if (bottom.equals(right) && right.equals(bottomright) && bottomright.equals(letter) && letter.equals("#")) ans++;
+
+
+                            System.out.print(bottomright);
+                            if (bottom.equals(right) && right.equals(bottomright) && bottomright.equals(letter) && letter.equals("#")) {
+                                ans++;
+                                System.out.println(ans);
+                            }
                         }
+
                     }
+                    System.out.println();
                     length++;
                 }
             }
